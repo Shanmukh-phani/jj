@@ -1,0 +1,23 @@
+export function getPagination(query = {}, { defaultLimit = 10, maxLimit = 100 } = {}) {
+  const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
+  const limit = Math.min(maxLimit, Math.max(1, Number.parseInt(query.limit, 10) || defaultLimit));
+  const skip = (page - 1) * limit;
+
+  return { page, limit, skip };
+}
+
+export function buildPaginatedResult({ items, total, page, limit }) {
+  const totalPages = Math.max(1, Math.ceil(total / limit) || 1);
+
+  return {
+    items,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPrevPage: page > 1,
+    },
+  };
+}
